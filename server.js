@@ -62,12 +62,10 @@ app.get('/quotes/:id', async (req, res) => {
   try {
     const quote = await Quote.findById(req.params.id);
     if (!quote) {
-      return res.status(404).send('Quote not found');
     }
     res.render('show', { quote });
   } catch (err) {
     console.error(err);
-    res.status(500).send('Error finding quote');
   }
 });
 
@@ -80,7 +78,6 @@ app.post('/quotes', async (req, res) => {
     res.redirect('/quotes/' + newQuote._id);
   } catch (err) {
     console.error(err);
-    res.status(500).send('Error creating quote');
   }
 });
 
@@ -96,7 +93,6 @@ app.get('/quotes/:id/edit', async (req, res) => {
     res.render('edit', { quote });
   } catch (err) {
     console.error(err);
-    res.status(500).send('Error finding quote for edit');
   }
 });
 
@@ -108,7 +104,6 @@ app.put('/quotes/:id', async (req, res) => {
     res.redirect('/quotes/' + req.params.id);
   } catch (err) {
     console.error(err);
-    res.status(500).send('Error updating quote');
   }
 });
 
@@ -120,7 +115,6 @@ app.delete('/quotes/:id', async (req, res) => {
     res.redirect('/quotes');
   } catch (err) {
     console.error(err);
-    res.status(500).send('Error deleting quote');
   }
 });
 
