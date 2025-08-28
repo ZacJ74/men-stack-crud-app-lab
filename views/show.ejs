@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quote Details</title>
+</head>
+<body>
+    <h1>"<%= quote.text %>"</h1>
+    <h3>- <%= quote.author %></h3>
+    <a href="/quotes/<%= quote._id %>/edit">Edit Quote</a>
+    <br>
+    <a href="/quotes">Back to All Quotes</a>
+</body>
+<form action="/quotes/<%= quote._id %>?_method=DELETE" method="POST">
+    <button type="submit">Delete Quote</button>
+</form>
+</html>
